@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Pengajuan - Arasa</title>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="page-header">
+        <h1 class="page-title">Riwayat Belanja</h1>
+        <p class="page-subtitle">Pantau status pengajuan Anda</p>
+    </div>
+
+    <div class="glass-container">
+        <!-- FILTER SECTION -->
+        <div class="filter-bar-global">
+            <div class="form-flex-col">
+                <div class="input-icon-wrapper">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="filter-search" class="glass-input with-icon" placeholder="Cari nama barang...">
+                </div>
+                <div class="filter-bar-row">
+                    <div class="filter-select-wrapper">
+                        <select id="filter-status" class="glass-input p-10">
+                            <option value="Semua">Semua Status</option>
+                            <option value="Diajukan">Diajukan</option>
+                            <option value="disetujui_admin">Disetujui Admin</option>
+                            <option value="Dibelanjakan">Dibelanjakan</option>
+                            <option value="Selesai">Selesai</option>
+                        </select>
+                    </div>
+                    <div class="filter-input-wrapper">
+                        <input type="date" id="filter-date" class="glass-input p-10 w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIST SECTION -->
+        <div class="glass-form-section">
+            <div id="riwayat-list" class="data-list-container">
+                <div class="glass-card loading-card">
+                    <i class="ph ph-spinner-gap ph-spin"></i>
+                    <p>Memuat data riwayat...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="navbar-placeholder" data-role="kepala"></div>
+    <script type="module" src="../js/riwayat-kepala.js"></script>
+    <script type="module" src="../js/app.js"></script>
+</body>
+</html>

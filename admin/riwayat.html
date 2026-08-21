@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Global - Admin Arasa</title>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="page-header">
+        <h1 class="page-title">Intelijen Belanja</h1>
+        <p class="page-subtitle">Riwayat, HPP & Rekap Divisi</p>
+    </div>
+
+    <div class="glass-container">
+        
+        <div id="filter-section" class="filter-bar-global hide-element">
+            <div class="filter-bar-row">
+                <div class="filter-input-wrapper">
+                    <input type="text" id="filter-search" class="glass-input" placeholder="Cari nama, vendor, divisi..." autocomplete="off">
+                </div>
+                <div class="filter-select-wrapper">
+                    <select id="filter-date" class="glass-input pr-30">
+                        <option value="bulan_ini">Bulan Ini</option>
+                        <option value="hari_ini">Hari Ini</option>
+                        <option value="minggu_ini">7 Hari Terakhir</option>
+                        <option value="semua">Semua Waktu</option>
+                        <option value="custom">Pilih Tanggal...</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="filter-custom-date" class="filter-custom-date hide-element">
+                <input type="date" id="date-start" class="glass-input flex-1 p-10">
+                <input type="date" id="date-end" class="glass-input flex-1 p-10">
+            </div>
+        </div>
+
+        <div class="history-stat-grid hide-element" id="stat-container">
+            <div class="history-stat-card span-2 highlight-card">
+                <div class="stat-label">Total Belanja Selesai (Sesuai Filter)</div>
+                <div class="history-stat-val text-white text-large" id="stat-total">Rp 0</div>
+            </div>
+            <div class="history-stat-card">
+                <div class="stat-label-muted">Transaksi Selesai</div>
+                <div class="history-stat-val" id="stat-count-selesai">0</div>
+            </div>
+            <div class="history-stat-card">
+                <div class="stat-label-muted">Gantung / Proses</div>
+                <div class="history-stat-val text-warning" id="stat-count-proses">0</div>
+            </div>
+        </div>
+
+        <div class="history-tab-container hide-element" id="tab-nav">
+            <button class="history-tab-btn active" onclick="switchTab('umum')">Riwayat Umum</button>
+            <button class="history-tab-btn" onclick="switchTab('divisi')">Rekap Divisi</button>
+            <button class="history-tab-btn" onclick="switchTab('hpp')">Tren Harga (HPP)</button>
+        </div>
+
+        <div class="glass-form-section">
+            <div id="loading-state" class="glass-card loading-card">
+                <i class="ph ph-spinner-gap ph-spin"></i>
+                <p>Menganalisis data intelijen...</p>
+            </div>
+
+            <div id="tab-umum" class="history-tab-content"></div>
+            <div id="tab-divisi" class="history-tab-content"></div>
+            <div id="tab-hpp" class="history-tab-content"></div>
+        </div>
+    </div>
+
+    <div id="navbar-placeholder" data-role="admin"></div>
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/riwayat.js"></script>
+    
+    <script>
+        function switchTab(target) {
+            document.querySelectorAll('.history-tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.history-tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('tab-' + target).classList.add('active');
+        }
+    </script>
+</body>
+</html>

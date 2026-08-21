@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Data - Arasa</title>
+    <script src="../js/auth-guard.js"></script>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="page-header">
+        <h1 class="page-title">Master Data</h1>
+        <p class="page-subtitle">Kelola akses, database item, dan histori vendor.</p>
+    </div>
+    
+    <div class="glass-container">
+        <!-- TAB NAVIGASI -->
+        <div class="history-tab-container" style="margin-bottom: 1rem;">
+            <button class="history-tab-btn active" data-target="akun">Akun</button>
+            <button class="history-tab-btn" data-target="item">Master Item</button>
+            <button class="history-tab-btn" data-target="vendor">Master Vendor</button>
+        </div>
+
+        <!-- TAB 1: AKUN -->
+        <div id="tab-akun" class="history-tab-content active">
+            <div class="glass-card glass-form-section mb-3">
+                <h3 class="card-title" id="form-title-akun"><i class="ph ph-user-plus"></i> Buat Akun Baru</h3>
+                <form id="form-profil" class="form-flex-col">
+                    <input type="hidden" id="input-id-profil">
+                    <div class="highlight-box">
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" id="input-username" class="glass-input" required placeholder="Cth: admin_produksi">
+                        </div>
+                        <div>
+                            <label class="form-label">PIN Akses (4 Angka)</label>
+                            <input type="password" id="input-pin" class="glass-input" required maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="Cth: 1234">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" id="input-nama" class="glass-input" required placeholder="Nama Karyawan">
+                    </div>
+                    <div>
+                        <label class="form-label">Jabatan (Role)</label>
+                        <select id="input-role" class="glass-input" required>
+                            <option value="kepala_divisi">Kepala Divisi</option>
+                            <option value="purchasing">Purchasing</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Divisi / Departemen</label>
+                        <input type="text" id="input-divisi" class="glass-input" required placeholder="Cth: Divisi Produksi">
+                    </div>
+                    <div class="modal-actions mt-2">
+                        <button type="submit" id="btn-simpan-profil" class="glass-btn flex-1">Daftarkan Karyawan</button>
+                        <button type="button" id="btn-batal-profil" class="glass-btn btn-danger flex-03 hide-element"><i class="ph ph-x"></i> Batal</button>
+                    </div>
+                </form>
+            </div>
+            <div class="glass-card glass-form-section">
+                <h3 class="card-title text-accent"><i class="ph ph-users-three"></i> Daftar Karyawan</h3>
+                <div id="list-profil" class="data-list-scrollable" style="max-height: 400px;">
+                    <div class="loading-text"><i class="ph ph-spinner-gap ph-spin"></i> Memuat data...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: ITEM -->
+        <div id="tab-item" class="history-tab-content">
+            <div class="glass-card glass-form-section mb-3">
+                <h3 class="card-title" id="form-title-item"><i class="ph ph-package"></i> Tambah Item Baru</h3>
+                <form id="form-item" class="form-flex-col">
+                    <input type="hidden" id="input-id-item">
+                    <div>
+                        <label class="form-label">Nama Barang</label>
+                        <input type="text" id="input-nama-item" class="glass-input" required placeholder="Cth: Kertas HVS">
+                    </div>
+                    <div>
+                        <label class="form-label">Satuan Default</label>
+                        <input type="text" id="input-satuan-item" class="glass-input" required placeholder="Cth: Rim, Pcs, Kg">
+                    </div>
+                    <div class="modal-actions mt-2">
+                        <button type="submit" id="btn-simpan-item" class="glass-btn accent flex-1">Simpan Item</button>
+                        <button type="button" id="btn-batal-item" class="glass-btn btn-danger flex-03 hide-element"><i class="ph ph-x"></i> Batal</button>
+                    </div>
+                </form>
+            </div>
+            <div class="glass-card glass-form-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
+                    <h3 class="card-title text-accent" style="margin: 0;"><i class="ph ph-list-dashes"></i> Database Item</h3>
+                    <input type="text" id="search-item" class="glass-input" placeholder="Cari nama item..." style="width: auto; flex: 1; min-width: 150px; padding: 6px 12px;">
+                </div>
+                <div id="list-item" class="data-list-scrollable" style="max-height: 400px;">
+                    <div class="loading-text">Memuat...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: VENDOR -->
+        <div id="tab-vendor" class="history-tab-content">
+            <div class="glass-card glass-form-section mb-3">
+                <h3 class="card-title" id="form-title-vendor"><i class="ph ph-storefront"></i> Tambah Vendor Baru</h3>
+                <form id="form-vendor" class="form-flex-col">
+                    <input type="hidden" id="input-id-vendor">
+                    <div>
+                        <label class="form-label">Nama Vendor / Toko</label>
+                        <input type="text" id="input-nama-vendor" class="glass-input" required placeholder="Cth: Toko Makmur">
+                    </div>
+                    <div class="modal-actions mt-2">
+                        <button type="submit" id="btn-simpan-vendor" class="glass-btn accent flex-1">Simpan Vendor</button>
+                        <button type="button" id="btn-batal-vendor" class="glass-btn btn-danger flex-03 hide-element"><i class="ph ph-x"></i> Batal</button>
+                    </div>
+                </form>
+            </div>
+            <div class="glass-card glass-form-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
+                    <h3 class="card-title text-accent" style="margin: 0;"><i class="ph ph-list-dashes"></i> Database Vendor</h3>
+                    <input type="text" id="search-vendor" class="glass-input" placeholder="Cari vendor..." style="width: auto; flex: 1; min-width: 150px; padding: 6px 12px;">
+                </div>
+                <div id="list-vendor" class="data-list-scrollable" style="max-height: 400px;">
+                    <div class="loading-text">Memuat...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="navbar-placeholder" data-role="admin"></div>
+    <!-- Pastiin tetep type module ya bro -->
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/pengaturan.js"></script>
+</body>
+</html>

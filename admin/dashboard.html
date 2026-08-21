@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Arasa</title>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="dashboard-admin-container">
+        <!-- HEADER PROFIL -->
+        <header class="admin-top-bar">
+            <div class="user-profile-meta">
+                <div class="avatar-circle">
+                    <i class="ph ph-user"></i>
+                </div>
+                <div class="user-profile-info">
+                    <h2 class="user-greeting" id="greeting-time">Hallo, </h2>
+                    <span class="user-role" id="user-name">Memuat identitas...</span>
+                </div>
+            </div>
+            <button class="btn-notification-bell" type="button" aria-label="Notifikasi">
+                <i class="ph ph-bell"></i>
+                <span class="notification-badge-dot"></span>
+            </button>
+        </header>
+
+        <div class="divider-line"></div>
+
+        <main class="dashboard-content-layout">
+            <!-- CARD: SALDO TIM PURCHASING -->
+            <section class="maroon-banner-card">
+    <span class="card-subtitle">Saldo Tim Purchasing</span>
+    <div class="card-main-value" id="saldo-purchasing">
+        <span class="currency-prefix">Rp.</span> Menghitung...
+    </div>
+    <div class="card-action-bottom">
+        <button type="button" class="btn-pill-white" onclick="window.location.href='ledger.html'">Tambah Saldo</button>
+    </div>
+</section>
+
+            <!-- GRID STATISTIK CEPAT -->
+            <section class="stat-boxes-grid">
+                <!-- refactored logic: ubah div stat menjadi link a -->
+                <a href="daftar-pengajuan.html" class="stat-box clickable-stat">
+                    <span class="stat-box-title">PENGAJUAN BARU</span>
+                    <div class="stat-box-number" id="count-diajukan">0</div>
+                </a>
+                <a href="validasi-nota.html" class="stat-box clickable-stat">
+                    <span class="stat-box-title">NOTA PERLU VALIDASI</span>
+                    <div class="stat-box-number" id="count-dibelanjakan">0</div>
+                </a>
+            </section>
+
+            <!-- QUICK NAVIGATION LINKS -->
+            <nav class="quick-links-section">
+                <a href="daftar-belanja-harian.html" class="quick-link-item">
+                    <span>DAFTAR BELANJA DIVISI</span>
+                    <i class="ph ph-caret-right"></i>
+                </a>
+                <a href="riwayat.html" class="quick-link-item">
+                    <span>TOTAL COST DIVISI</span>
+                    <i class="ph ph-caret-right"></i>
+                </a>
+            </nav>
+
+            <!-- CARD: TOTAL BELANJA BULAN INI -->
+            <section class="maroon-banner-card">
+                <span class="card-subtitle">TOTAL BELANJA BULAN INI</span>
+                <div class="card-main-value">
+                    <span class="currency-prefix">Rp.</span> <span id="total-pengeluaran">0</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- NAVBAR STANDALONE -->
+    <div id="navbar-placeholder" data-role="admin"></div>
+
+    <script type="module" src="../js/dashboard.js"></script>
+    <script type="module" src="../js/app.js"></script>
+</body>
+</html>

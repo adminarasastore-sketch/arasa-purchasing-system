@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belanja Harian - Admin Arasa</title>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="page-header">
+        <h1 class="page-title">Belanja Harian</h1>
+        <p id="header-tanggal" class="page-subtitle">Memuat tanggal pantauan...</p>
+    </div>
+
+    <div class="glass-container">
+        <div class="glass-form-section">
+            
+            <input type="text" id="search-harian" class="glass-input mb-3 hide-element" placeholder="Cari barang atau toko..." autocomplete="off">
+
+            <div id="belanja-list" class="data-list-container">
+                <div class="glass-card loading-card">
+                    <i class="ph ph-spinner-gap ph-spin"></i>
+                    <p>Menarik data dari lapangan...</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <div id="navbar-placeholder" data-role="admin"></div>
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/belanja-harian.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validasi Nota - Admin Arasa</title>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="page-header">
+        <h1 class="page-title">Validasi Nota</h1>
+        <p class="page-subtitle">Input harga aktual & pastikan kelengkapan barang</p>
+    </div>
+
+    <div class="glass-container">
+        <div class="glass-form-section">
+            <div id="validasi-list" class="data-list-container">
+                <div class="glass-card loading-card">
+                    <i class="ph ph-spinner-gap ph-spin"></i>
+                    <p>Mencari nota tertunda...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POP-UP VALIDASI NOTA -->
+    <div id="modal-validasi" class="modal-overlay" onclick="if(event.target === this) this.classList.remove('active')">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-item-name">Nama Barang</h3>
+                    <div class="modal-meta">Permintaan: <strong id="modal-qty-req">0</strong></div>
+                </div>
+                <div>
+                    <span class="badge-accent">Validasi HPP</span>
+                </div>
+            </div>
+            
+            <form id="form-validasi" onsubmit="event.preventDefault(); window.simpanValidasi();">
+                <input type="hidden" id="val-id">
+                <input type="hidden" id="val-qty-awal">
+                
+                <div class="input-group">
+                    <label>Kuantitas Diterima (Aktual)</label>
+                    <div class="input-row">
+                        <input type="number" id="val-qty" class="glass-input flex-1" step="any" required>
+                        <span id="val-satuan" class="input-suffix">Sat</span>
+                    </div>
+                    <div id="peringatan-kurang" class="warning-text" style="display: none;">
+                        <i class="ph ph-warning"></i> Barang kurang! Sisa pesanan otomatis balik ke Purchasing.
+                    </div>
+                </div>
+
+                <div class="input-group input-rupiah">
+                    <label>Harga Satuan</label>
+                    <input type="text" inputmode="numeric" id="val-harga-satuan" class="glass-input format-rupiah" required>
+                </div>
+
+                <div class="input-group input-rupiah">
+                    <label>Harga Total</label>
+                    <input type="text" inputmode="numeric" id="val-harga-total" class="glass-input format-rupiah" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Vendor / Toko (Bisa diubah jika berbeda)</label>
+                    <input type="text" id="val-vendor" class="glass-input" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="glass-btn accent flex-1">
+                        <i class="ph ph-floppy-disk"></i> Simpan
+                    </button>
+                    <button type="button" onclick="document.getElementById('modal-validasi').classList.remove('active')" class="glass-btn btn-outline flex-03">
+                        Batal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="navbar-placeholder" data-role="admin"></div>
+    
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/validasi.js"></script>
+</body>
+</html>

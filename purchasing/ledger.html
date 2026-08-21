@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ledger Mutasi - Arasa</title>
+    <script src="../js/auth-guard.js"></script>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Tambahan styling khusus tabel ledger biar responsif */
+        .ledger-table-container { overflow-x: auto; margin-top: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.5); }
+        .ledger-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 600px; }
+        .ledger-table th { background: var(--primary); color: white; padding: 12px 10px; text-align: left; font-weight: 700; white-space: nowrap; }
+        .ledger-table td { padding: 12px 10px; border-bottom: 1px dashed rgba(0,0,0,0.1); color: var(--text-dark); }
+        .ledger-table tr:hover { background: rgba(0,0,0,0.02); }
+        .text-in { color: #10b981; font-weight: 700; }
+        .text-out { color: #ef4444; font-weight: 700; }
+        .text-balance { color: var(--primary); font-weight: 800; }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <h1 class="page-title">Buku Kas Lapangan</h1>
+        <p class="page-subtitle">Sisa Saldo: <strong id="mini-saldo-badge" class="text-primary">Menghitung...</strong></p>
+    </div>
+    
+    <div class="glass-container">
+        <div class="glass-card">
+            <div class="card-title text-primary" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0;">
+                <span><i class="ph ph-book-bookmark"></i> Mutasi Kas</span>
+                <button id="btn-tambah-pengeluaran" class="glass-btn accent" style="width: max-content; padding: 6px 12px; font-size: 0.8rem;">
+                    <i class="ph ph-plus"></i> Manual
+                </button>
+            </div>
+            
+            <div class="ledger-table-container">
+                <table class="ledger-table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Uraian</th>
+                            <th style="text-align: right;">Masuk (In)</th>
+                            <th style="text-align: right;">Keluar (Out)</th>
+                            <th style="text-align: right;">Saldo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledger-tbody">
+                        <tr><td colspan="5" class="text-center loading-text" style="padding: 2rem;"><i class="ph ph-spinner-gap ph-spin"></i> Menyinkronkan buku kas...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PENGELUARAN MANUAL -->
+    <div id="modal-pengeluaran" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title-clean"><i class="ph ph-receipt"></i> Input Pengeluaran</h3>
+            </div>
+            <p class="modal-subtitle-clean">Catat biaya operasional (bensin, parkir, dll).</p>
+            <form id="form-pengeluaran" class="form-flex-col">
+                <div>
+                    <label class="form-label">Uraian / Keterangan</label>
+                    <input type="text" id="input-desc-pengeluaran" class="glass-input" placeholder="Cth: Bensin Supra, Parkir Pasar..." required>
+                </div>
+                <div class="input-rupiah">
+                    <label class="form-label">Nominal</label>
+                    <input type="text" id="input-nom-pengeluaran" class="glass-input format-rupiah" inputmode="numeric" placeholder="0" required>
+                </div>
+                <div class="modal-actions mt-2">
+                    <button type="submit" id="btn-submit-pengeluaran" class="glass-btn accent flex-1">Simpan</button>
+                    <button type="button" id="btn-batal-pengeluaran" class="glass-btn btn-outline flex-1">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="navbar-placeholder" data-role="purchasing"></div>
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/ledger-purchasing.js"></script>
+</body>
+</html>

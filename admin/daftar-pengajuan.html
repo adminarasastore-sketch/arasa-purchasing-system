@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Pengajuan - Admin Arasa</title>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="page-header">
+        <h1 class="page-title">Persetujuan Belanja</h1>
+        <p class="page-subtitle">Tentukan vendor belanja untuk Purchasing</p>
+    </div>
+
+    <div class="glass-container">
+        <div class="glass-form-section">
+            <div id="pengajuan-list" class="data-list-container">
+                <div class="glass-card loading-card">
+                    <i class="ph ph-spinner-gap ph-spin"></i>
+                    <p>Merekap pengajuan divisi...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-acc" class="modal-overlay" onclick="if(event.target === this) this.classList.remove('active')">
+        <div class="modal-content">
+            <h3 class="modal-title-clean">Pilih Rute Belanja</h3>
+            <p class="modal-subtitle-clean">Bagaimana <strong id="modal-item-name" class="text-primary"></strong> ini akan dieksekusi?</p>
+            
+            <div class="modal-actions-col">
+                <button onclick="window.kirimPurchasing()" class="glass-btn accent flex-center w-full">
+                    <i class="ph ph-scooter"></i> Kirim ke Purchasing (Lapangan)
+                </button>
+                <button onclick="window.belanjaOnline()" class="glass-btn btn-blue flex-center w-full">
+                    <i class="ph ph-shopping-bag"></i> Belanjakan Online (Admin)
+                </button>
+                <button onclick="document.getElementById('modal-acc').classList.remove('active')" class="glass-btn btn-outline flex-center w-full mt-2">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="navbar-placeholder" data-role="admin"></div>
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/pengajuan.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Purchasing - Arasa</title>
+    <script src="../js/auth-guard.js"></script>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-admin-container">
+        <!-- HEADER PROFIL -->
+        <header class="admin-top-bar">
+            <div class="user-profile-meta">
+                <div class="avatar-circle">
+                    <i class="ph ph-user"></i>
+                </div>
+                <div class="user-profile-info">
+                    <h2 class="user-greeting">Hallo, <span id="purchasing-name">Memuat...</span></h2>
+                    <span class="user-role">Tim Purchasing Lapangan</span>
+                </div>
+            </div>
+            <button class="btn-notification-bell" type="button">
+                <i class="ph ph-bell"></i>
+            </button>
+        </header>
+        
+        <div class="divider-line"></div>
+        
+        <main class="dashboard-content-layout">
+            <!-- CARD: SALDO PURCHASING -->
+            <section class="maroon-banner-card">
+                <span class="card-subtitle">SALDO AKTIF LAPANGAN</span>
+                <div class="card-main-value">
+                    <span class="currency-prefix">Rp.</span> <span id="saldo-aktif">0</span>
+                </div>
+                <div class="card-action-bottom">
+                    <button type="button" id="btn-req-saldo" class="btn-pill-white">
+                        <i class="ph ph-hand-coins"></i> Request Saldo
+                    </button>
+                </div>
+            </section>
+
+            <!-- LEDGER / MUTASI -->
+            <div class="glass-card mt-2">
+                <div class="card-title text-primary" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span><i class="ph ph-book-bookmark"></i> Ledger Mutasi</span>
+                </div>
+                <p class="stat-label-muted mb-3">Catatan otomatis saldo masuk & nota divalidasi.</p>
+                <div id="ledger-list" class="data-list-scrollable" style="max-height: 400px;">
+                    <div class="loading-text"><i class="ph ph-spinner-gap ph-spin"></i> Menghitung kalkulasi...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- MODAL REQUEST SALDO -->
+    <div id="modal-req-saldo" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="modal-title-clean">Request Saldo Baru</h3>
+            <p class="modal-subtitle-clean">Ajukan penambahan dana operasional ke Admin.</p>
+            <form id="form-req-saldo" class="form-flex-col">
+                <div>
+                    <label class="form-label">Nominal (Rp)</label>
+                    <input type="text" id="input-nominal-req" class="glass-input" inputmode="numeric" placeholder="Contoh: 500000" required>
+                </div>
+                <div>
+                    <label class="form-label">Keterangan / Tujuan</label>
+                    <input type="text" id="input-keterangan-req" class="glass-input" placeholder="Opsional, cth: Restock operasional">
+                </div>
+                <div class="modal-actions mt-2">
+                    <button type="submit" id="btn-submit-req" class="glass-btn accent flex-1">Kirim Request</button>
+                    <button type="button" id="btn-batal-req" class="glass-btn btn-outline flex-1">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PANGGIL NAVBAR STANDALONE -->
+    <div id="navbar-placeholder" data-role="purchasing"></div>
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/dashboard-purchasing.js"></script>
+</body>
+</html>

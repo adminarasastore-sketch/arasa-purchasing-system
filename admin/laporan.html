@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Keuangan - Arasa</title>
+    
+    <script src="../js/auth-guard.js"></script>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <div class="page-header">
+        <h1 class="page-title">Laporan Pembelian</h1>
+        <p class="page-subtitle">Rekapitulasi total pengeluaran perusahaan</p>
+    </div>
+
+    <div class="glass-container">
+        
+        <div class="summary-box">
+            <h4 class="summary-title">Total Pengeluaran (Tercatat)</h4>
+            <div class="summary-value" id="total-pengeluaran"><span>Rp</span> 0</div>
+            <div class="summary-note">Berdasarkan filter yang dipilih di bawah</div>
+        </div>
+        
+        <div class="glass-card">
+            <div class="card-title text-accent">
+                <i class="ph ph-faders"></i> Filter Data Laporan
+            </div>
+            
+            <div class="filter-group">
+                <div>
+                    <label class="form-label">Rentang Waktu</label>
+                    <select id="filter-waktu" class="glass-input">
+                        <option value="bulan_ini">Bulan Ini</option>
+                        <option value="minggu_ini">Minggu Ini</option>
+                        <option value="hari_ini">Hari Ini</option>
+                        <option value="semua">Semua Waktu</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Target Divisi</label>
+                    <select id="filter-divisi" class="glass-input">
+                        <option value="semua">Semua Divisi</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="btn-export-excel" class="glass-btn btn-excel">
+                <i class="ph ph-file-xls"></i> Download Laporan Excel
+            </button>
+        </div>
+    </div>
+
+    <div id="navbar-placeholder" data-role="admin"></div>
+    
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/laporan.js"></script>
+</body>
+</html>

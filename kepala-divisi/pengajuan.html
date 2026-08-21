@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengajuan Belanja - Arasa</title>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="page-header">
+        <h1 class="page-title">Pengajuan Belanja</h1>
+        <p class="page-subtitle">Arasa Enterprise Dashboard</p>
+    </div>
+    
+    <div class="glass-container">
+        <!-- SEKSI FORM ITEM (Sekarang di atas) -->
+        <div class="glass-card glass-form-section mb-3">
+            <div class="card-title">
+                <i class="ph ph-shopping-cart"></i> Form Item
+            </div>
+            <form id="form-pengajuan" class="form-flex-col">
+                <div class="input-icon-wrapper">
+                    <label class="form-label">Nama Barang</label>
+                    <input type="text" id="input-barang" class="glass-input pr-30" placeholder="Ketik atau pilih item..." autocomplete="off" required>
+                    <i class="ph ph-caret-down" style="left: auto; right: 12px;"></i>
+                    <input type="hidden" id="hidden-item-id">
+                    <div id="dropdown-barang" class="autocomplete-list"></div>
+                </div>
+                
+                <div class="filter-bar-row">
+                    <div class="filter-input-wrapper">
+                        <label class="form-label">Kuantitas (Qty)</label>
+                        <input type="number" id="input-qty" class="glass-input" placeholder="0" required min="0.1" step="any">
+                    </div>
+                    <div class="filter-select-wrapper">
+                        <label class="form-label">Satuan</label>
+                        <!-- refactored logic: hapus icon caret-down karena field ini readonly auto-fill -->
+                        <input type="text" id="input-satuan" class="glass-input" placeholder="Otomatis..." autocomplete="off" required readonly style="background-color: rgba(0,0,0,0.03); cursor: not-allowed;">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="form-label">Keterangan Khusus (Opsional)</label>
+                    <input type="text" id="input-keterangan" class="glass-input" placeholder="Cth: Harus merk A">
+                </div>
+                
+                <button type="submit" id="btn-tambah" class="glass-btn mt-2">
+                    <i class="ph ph-plus-circle"></i> Tambah Draft
+                </button>
+            </form>
+        </div>
+
+        <!-- SEKSI DAFTAR DRAFT (Sekarang di bawah) -->
+        <div class="glass-card glass-cart-section">
+            <div class="card-title text-accent">
+                <i class="ph ph-list-dashes"></i> Daftar Draft
+            </div>
+            <ul id="daftar-keranjang" class="data-list-scrollable mb-3" style="list-style: none; padding: 0; min-height: 80px;">
+                <li class="loading-text" style="padding: 2rem 0;">Belum ada draft item.</li>
+            </ul>
+            <button id="btn-kirim-semua" class="glass-btn accent hide-element" style="width: 100%; justify-content: center;">
+                <i class="ph ph-paper-plane-tilt"></i> Kirim Pengajuan
+            </button>
+        </div>
+    </div>
+    
+    <div id="navbar-placeholder" data-role="kepala"></div>
+    <script type="module" src="../js/pengajuan-kepala.js"></script>
+    <script type="module" src="../js/app.js"></script>
+</body>
+</html>

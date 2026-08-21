@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Belanja - Arasa</title>
+    <script src="../js/auth-guard.js"></script>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="page-header">
+        <h1 class="page-title">Riwayat Belanja</h1>
+        <p class="page-subtitle">Rincian lengkap tugas belanja Anda.</p>
+    </div>
+
+    <div class="glass-container">
+        <!-- FILTER SECTION -->
+        <div class="filter-bar-global">
+            <div class="form-flex-col">
+                <div class="input-icon-wrapper">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="filter-search" class="glass-input with-icon" placeholder="Cari barang, vendor, divisi...">
+                </div>
+                <div class="filter-bar-row">
+                    <div class="filter-select-wrapper">
+                        <select id="filter-time" class="glass-input p-10">
+                            <option value="Semua">Semua Waktu</option>
+                            <option value="Hari Ini">Hari Ini</option>
+                            <option value="Minggu Ini">Minggu Ini</option>
+                            <option value="Bulan Ini">Bulan Ini</option>
+                            <option value="Custom">Pilih Tanggal...</option>
+                        </select>
+                    </div>
+                    <div class="filter-select-wrapper">
+                        <select id="filter-sort" class="glass-input p-10">
+                            <option value="Terbaru">Terbaru</option>
+                            <option value="Terlama">Terlama</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="custom-date-container" class="filter-custom-date hide-element">
+                    <input type="date" id="filter-start" class="glass-input flex-1 p-10">
+                    <input type="date" id="filter-end" class="glass-input flex-1 p-10">
+                </div>
+            </div>
+        </div>
+
+        <!-- LIST SECTION -->
+        <div class="glass-form-section">
+            <div id="riwayat-purchasing-list" class="data-list-container">
+                <div class="glass-card loading-card">
+                    <i class="ph ph-spinner-gap ph-spin"></i>
+                    <p>Memuat riwayat...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="navbar-placeholder" data-role="purchasing"></div>
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/riwayat-purchasing.js"></script>
+</body>
+</html>

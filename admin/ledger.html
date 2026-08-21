@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ledger Keuangan - Arasa</title>
+    <script src="../js/auth-guard.js"></script>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="page-header">
+        <h1 class="page-title">Ledger & Kas</h1>
+        <p class="page-subtitle">Pantau dan kelola arus kas tim operasional.</p>
+    </div>
+
+    <div class="glass-container">
+        
+        <!-- TABS NAVIGATION -->
+        <div class="history-tab-container" style="margin-bottom: 1rem;">
+            <button class="history-tab-btn active" data-target="ringkasan">Executive Summary</button>
+            <button class="history-tab-btn" data-target="full">Buku Besar (Detail)</button>
+        </div>
+
+        <!-- TAB 1: EXECUTIVE SUMMARY -->
+        <div id="tab-ringkasan" class="history-tab-content active">
+            <div class="glass-card mb-3" style="background: var(--primary); color: white; border-radius: 16px; padding: 20px;">
+                <div style="font-size: 0.8rem; opacity: 0.85; letter-spacing: 0.5px; text-transform: uppercase;">Saldo Tim Purchasing Saat Ini</div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6px; flex-wrap: wrap; gap: 12px;">
+                    <h2 id="admin-saldo-display" style="margin: 0; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px;">Rp 0</h2>
+                    <button id="btn-topup-manual" class="glass-btn" style="background: white; color: var(--primary); border: none; padding: 8px 18px; font-weight: 700; font-size: 0.85rem; border-radius: 10px; white-space: nowrap;">
+                        <i class="ph ph-plus"></i> Tambah Saldo
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card mb-3">
+                <h3 class="card-title text-accent" style="margin-bottom: 12px;"><i class="ph ph-bell-ringing"></i> Request Saldo Masuk</h3>
+                <div id="pending-requests-list" class="form-flex-col">
+                    <div class="loading-text"><i class="ph ph-spinner-gap ph-spin"></i> Mengecek request...</div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3 class="card-title text-primary" style="margin-bottom: 12px;"><i class="ph ph-book-bookmark"></i> Mutasi Kas Lapangan (5 Terbaru)</h3>
+                <div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.4); position: relative; max-width: 100%;">
+                    <div id="ledger-summary-list" style="min-width: 350px; display: flex; flex-direction: column;">
+                        <div class="text-center loading-text" style="padding: 2rem;"><i class="ph ph-spinner-gap ph-spin"></i> Menyinkronkan buku kas...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: BUKU BESAR DETAIL -->
+        <div id="tab-full" class="history-tab-content">
+            <div class="filter-bar-global">
+                <div class="filter-bar-row">
+                    <div class="filter-input-wrapper">
+                        <input type="text" id="filter-search-ledger" class="glass-input" placeholder="Cari uraian mutasi...">
+                    </div>
+                    <div class="filter-select-wrapper">
+                        <select id="filter-sort-ledger" class="glass-input pr-30">
+                            <option value="desc">Terbaru</option>
+                            <option value="asc">Terlama</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="ledger-table-container" style="margin-top: 0;">
+                    <table class="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Uraian</th>
+                                <!-- refactored logic: add class for sticky columns -->
+                                <th class="col-in" style="text-align: right;">Masuk (In)</th>
+                                <th class="col-out" style="text-align: right;">Keluar (Out)</th>
+                                <th class="col-saldo" style="text-align: right;">Saldo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledger-full-tbody">
+                            <tr><td colspan="5" class="text-center loading-text" style="padding: 2rem;"><i class="ph ph-spinner-gap ph-spin"></i> Memuat rincian buku besar...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL TOPUP MANUAL -->
+    <div id="modal-topup" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title-clean"><i class="ph ph-wallet"></i> Tambah Saldo Kas</h3>
+            </div>
+            <form id="form-topup" class="form-flex-col">
+                <div class="input-rupiah">
+                    <label class="form-label">Nominal Top-up</label>
+                    <input type="text" id="input-nom-topup" class="glass-input format-rupiah" inputmode="numeric" placeholder="0" required>
+                </div>
+                <div>
+                    <label class="form-label">Keterangan</label>
+                    <input type="text" id="input-desc-topup" class="glass-input" placeholder="Cth: Kas Mingguan, Tambahan mendadak..." required>
+                </div>
+                <div class="modal-actions mt-2">
+                    <button type="submit" id="btn-submit-topup" class="glass-btn accent flex-1">Simpan</button>
+                    <button type="button" id="btn-batal-topup" class="glass-btn btn-outline flex-1">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="navbar-placeholder" data-role="admin"></div>
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/ledger-admin.js"></script>
+</body>
+</html>

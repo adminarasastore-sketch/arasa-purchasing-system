@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Kepala Divisi - Arasa</title>
+    <link rel="stylesheet" href="../theme.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-admin-container">
+        <!-- HEADER PROFIL -->
+        <header class="admin-top-bar">
+            <div class="user-profile-meta">
+                <div class="avatar-circle">
+                    <i class="ph ph-user"></i>
+                </div>
+                <div class="user-profile-info">
+                    <h2 class="user-greeting" id="greeting-time">Hallo, </h2>
+                    <span class="user-role" id="user-name">Memuat identitas...</span>
+                </div>
+            </div>
+            <button class="btn-notification-bell" type="button" aria-label="Notifikasi">
+                <i class="ph ph-bell"></i>
+                <span class="notification-badge-dot"></span>
+            </button>
+        </header>
+
+        <div class="divider-line"></div>
+
+        <main class="dashboard-content-layout">
+            <!-- CARD: TOTAL BELANJA -->
+            <section class="maroon-banner-card">
+                <span class="card-subtitle">TOTAL BELANJA BULAN INI</span>
+                <div class="card-main-value">
+                    <span class="currency-prefix">Rp.</span> <span id="total-belanja">0</span>
+                </div>
+            </section>
+
+            <!-- QUICK NAVIGATION LINKS -->
+            <nav class="quick-links-section">
+                <a href="pengajuan.html" class="quick-link-item">
+                    <span>BUAT PENGAJUAN BARU</span>
+                    <i class="ph ph-caret-right"></i>
+                </a>
+                <a href="riwayat.html" class="quick-link-item">
+                    <span>CEK RIWAYAT PENGAJUAN</span>
+                    <i class="ph ph-caret-right"></i>
+                </a>
+            </nav>
+
+            <!-- DAFTAR PENGAJUAN TERKINI -->
+            <div class="glass-card mt-2">
+                <div class="card-title text-primary">
+                    <i class="ph ph-file-text"></i> Pengajuan Terkini
+                </div>
+                <p class="stat-label-muted mb-3">(Kemarin & Hari Ini)</p>
+                <div id="recent-requests-list" class="highlight-box form-flex-col" style="padding: 0.5rem 1rem;">
+                    <div class="loading-text">Tidak ada pengajuan.</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- PANGGIL KOMPONEN STANDALONE -->
+    <div id="navbar-placeholder" data-role="kepala"></div>
+    <script type="module" src="../js/dashboard-kepala.js"></script>
+    <script type="module" src="../js/app.js"></script>
+</body>
+</html>
